@@ -102,10 +102,10 @@ class LanguagesActivity : BaseActivity() {
         val languages = getLangData()
         val sharedPreferences = getSharedPreferences("MySharedPref", MODE_PRIVATE)
         val hasSavedLang = sharedPreferences.contains("lang")
-        val initialPos = if (hasSavedLang && !isSplash) {
-            sharedPreferences.getInt("lang", 0).coerceIn(0, languages.lastIndex)
+        val initialPos = if (hasSavedLang) {
+            sharedPreferences.getInt("lang", 6).coerceIn(0, languages.lastIndex)
         } else {
-            0
+            6
         }
         pos = initialPos
 
@@ -165,8 +165,10 @@ class LanguagesActivity : BaseActivity() {
             doneConsumed = true
             binding.done.isEnabled = false
             pos = selectedPos
-            getSharedPreferences("MySharedPref", MODE_PRIVATE).edit { putInt("lang", selectedPos) }
-
+            getSharedPreferences("MySharedPref", MODE_PRIVATE)
+                .edit {
+                    putInt("lang", selectedPos)
+                }
             val isPremium = PrefUtil(this).getBool("is_premium", false)
                 || getSharedPreferences(LifeTimePref, 0).getBoolean("premium", false)
 
@@ -191,17 +193,33 @@ class LanguagesActivity : BaseActivity() {
 //                    afterAd = { onCompleted() }
 //                )
 
-                PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_onboardingactivity_top,"top",this@LanguagesActivity,
-                    GetFirebase.adIdOnboarding_bannerTop, GetFirebase.adIdOnboarding_nativeTop)
 
-                PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_onboardingactivity_bottom,"bottom",this@LanguagesActivity,
-                    GetFirebase.adIdOnboarding_bannerBottom, GetFirebase.adIdOnboarding_nativeBottom)
+                val intent = getNextScreenIntent(this, "languages")
+
+                val fullClassName = intent.component?.className.toString()
+
+                if (fullClassName.lowercase().contains("onboardingactivity")){
+                    PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_onboardingactivity_top,"top",this@LanguagesActivity,
+                        GetFirebase.adIdOnboarding_bannerTop, GetFirebase.adIdOnboarding_nativeTop)
+
+                    PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_onboardingactivity_bottom,"bottom",this@LanguagesActivity,
+                        GetFirebase.adIdOnboarding_bannerBottom, GetFirebase.adIdOnboarding_nativeBottom)
+
+                }
+                else if (fullClassName.lowercase().contains("mainactivity")){
+                    PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_top,"top",this@LanguagesActivity,
+                        GetFirebase.adIdMainActivity_bannerTop, GetFirebase.adIdMainActivity_nativeTop)
+
+                    PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_bottom,"bottom",this@LanguagesActivity,
+                        GetFirebase.adIdMainActivity_bannerBottom, GetFirebase.adIdMainActivity_nativeBottom)
+
+                }
 
 
                 InterstitialAdManager.showIfReady(
                     this,
                     InterstitialScreen.LANGUAGE,
-                    GetFirebase.adIdOther_interstitial,
+                    GetFirebase.adIdLanguage_interstitial,
                     if (GetFirebase.enable_on_demand_interstitial_language == 0) AdLoadMode.ON_DEMAND else AdLoadMode.PRELOADED,
                     GetFirebase.transition_LanguageForward,
                     GetFirebase.counter_interval,
@@ -279,6 +297,10 @@ class LanguagesActivity : BaseActivity() {
                     return Intent(context, PremiumActivity::class.java).putExtra("isSplash", true)
 
                 }
+                else if (!GetFirebase.show_premium_for_retained_user && !isFirstLaunch){
+                    return Intent(context, MainActivity::class.java).putExtra("isSplash", true)
+
+                }
                 else{
                     return Intent(context, OnBoardingActivity::class.java).putExtra("isSplash", true)
 
@@ -288,6 +310,10 @@ class LanguagesActivity : BaseActivity() {
             "languages" -> {
                 if (GetFirebase.show_premium_for_retained_user && !isFirstLaunch){
                     return Intent(context, PremiumActivity::class.java).putExtra("isSplash", true)
+
+                }
+                else if (!GetFirebase.show_premium_for_retained_user && !isFirstLaunch){
+                    return Intent(context, MainActivity::class.java).putExtra("isSplash", true)
 
                 }
                 else{
@@ -300,6 +326,10 @@ class LanguagesActivity : BaseActivity() {
                     return Intent(context, PremiumActivity::class.java).putExtra("isSplash", true)
 
                 }
+                else if (!GetFirebase.show_premium_for_retained_user && !isFirstLaunch){
+                    return Intent(context, MainActivity::class.java).putExtra("isSplash", true)
+
+                }
                 else{
                     return Intent(context, OnBoardingActivity::class.java).putExtra("isSplash", true)
 
@@ -310,6 +340,10 @@ class LanguagesActivity : BaseActivity() {
                     return Intent(context, PremiumActivity::class.java).putExtra("isSplash", true)
 
                 }
+                else if (!GetFirebase.show_premium_for_retained_user && !isFirstLaunch){
+                    return Intent(context, MainActivity::class.java).putExtra("isSplash", true)
+
+                }
                 else{
                     return Intent(context, OnBoardingActivity::class.java).putExtra("isSplash", true)
 
@@ -318,6 +352,10 @@ class LanguagesActivity : BaseActivity() {
             else -> {
                 if (GetFirebase.show_premium_for_retained_user && !isFirstLaunch){
                     return Intent(context, PremiumActivity::class.java).putExtra("isSplash", true)
+
+                }
+                else if (!GetFirebase.show_premium_for_retained_user && !isFirstLaunch){
+                    return Intent(context, MainActivity::class.java).putExtra("isSplash", true)
 
                 }
                 else{

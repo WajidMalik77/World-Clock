@@ -111,7 +111,7 @@ object GetFirebase {
     //others
     var open_ad_from_background_splash = false
     var open_ad_from_background = true
-    var toastForAds = true
+    var toastForAds = false
     var enable_interstitial_ads = true
     var enable_appopen_ads = true
     var use_counter = false

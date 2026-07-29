@@ -78,7 +78,7 @@ class PremiumActivity : BaseActivity(), SubscriptionPurchaseInterface {
         }, 3000)
 
         // ── Default selection — Monthly (yearly button) selected on open ──────
-        purchasCount = 1
+        purchasCount = 0
         binding.yearly.setBackgroundResource(R.drawable.bg_black_line)
         binding.sixMonth.setBackgroundResource(R.drawable.bg_prem)
         binding.lifetime.setBackgroundResource(R.drawable.bg_prem)
@@ -106,7 +106,7 @@ class PremiumActivity : BaseActivity(), SubscriptionPurchaseInterface {
             InterstitialAdManager.showIfReady(
                 this@PremiumActivity,
                 InterstitialScreen.PREMIUM,
-                GetFirebase.adIdOther_interstitial,
+                GetFirebase.adIdPremium_interstitial,
                 if (GetFirebase.enable_on_demand_interstitial_inapp == 0) AdLoadMode.ON_DEMAND else AdLoadMode.PRELOADED,
                 GetFirebase.transition_PremiumBack,
                 GetFirebase.counter_interval,
@@ -134,7 +134,7 @@ class PremiumActivity : BaseActivity(), SubscriptionPurchaseInterface {
             InterstitialAdManager.showIfReady(
                 this@PremiumActivity,
                 InterstitialScreen.PREMIUM,
-                GetFirebase.adIdOther_interstitial,
+                GetFirebase.adIdPremium_interstitial,
                 if (GetFirebase.enable_on_demand_interstitial == 0) AdLoadMode.ON_DEMAND else AdLoadMode.PRELOADED,
                 GetFirebase.transition_PremiumBack,
                 GetFirebase.counter_interval,
@@ -154,7 +154,7 @@ class PremiumActivity : BaseActivity(), SubscriptionPurchaseInterface {
 
         binding.yearly.setOnClickListener {
             purchasCount = 1
-            AppEventLogger.trackButtonClick("PremiumScreen", "select_yearly", "click", "premium_options")
+            AppEventLogger.trackButtonClick("PremiumScreen", "select_monthly", "click", "premium_options")
             binding.yearly.setBackgroundResource(R.drawable.bg_black_line)
             binding.sixMonth.setBackgroundResource(R.drawable.bg_prem)
             binding.lifetime.setBackgroundResource(R.drawable.bg_prem)
@@ -162,7 +162,7 @@ class PremiumActivity : BaseActivity(), SubscriptionPurchaseInterface {
         }
         binding.sixMonth.setOnClickListener {
             purchasCount = 0
-            AppEventLogger.trackButtonClick("PremiumScreen", "select_monthly", "click", "premium_options")
+            AppEventLogger.trackButtonClick("PremiumScreen", "select_weekly", "click", "premium_options")
             binding.yearly.setBackgroundResource(R.drawable.bg_prem)
             binding.sixMonth.setBackgroundResource(R.drawable.bg_black_line)
             binding.lifetime.setBackgroundResource(R.drawable.bg_prem)
@@ -170,7 +170,7 @@ class PremiumActivity : BaseActivity(), SubscriptionPurchaseInterface {
         }
         binding.lifetime.setOnClickListener {
             purchasCount = 2
-            AppEventLogger.trackButtonClick("PremiumScreen", "select_weekly", "click", "premium_options")
+            AppEventLogger.trackButtonClick("PremiumScreen", "select_yearly", "click", "premium_options")
             binding.yearly.setBackgroundResource(R.drawable.bg_prem)
             binding.sixMonth.setBackgroundResource(R.drawable.bg_prem)
             binding.lifetime.setBackgroundResource(R.drawable.bg_black_line)
@@ -248,9 +248,9 @@ class PremiumActivity : BaseActivity(), SubscriptionPurchaseInterface {
 
     private fun performPurchase() {
         val selectedId = when (purchasCount) {
-            0 -> monthly_ad
-            1 -> yearly_ad
-            2 -> weekly_ad
+            0 -> weekly_ad
+            1 -> monthly_ad
+            2 -> yearly_ad
             else -> monthly_ad
         }
         AppEventLogger.trackButtonClick("PremiumScreen", "purchase", "start_purchase", "premium_flow")

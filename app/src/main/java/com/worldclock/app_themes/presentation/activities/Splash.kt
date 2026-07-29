@@ -412,13 +412,7 @@ class Splash : BaseActivity() {
        when (currentScreen) {
             "splash" -> {
                 if (isFirstLaunch){
-                    PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_languagesactivity_top,"top",this@Splash,
-                        GetFirebase.adIdLanguagesActivity_bannerTop,
-                        GetFirebase.adIdLanguagesActivity_nativeTop)
 
-                    PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_languagesactivity_bottom,"bottom",this@Splash,
-                        GetFirebase.adIdLanguagesActivity_bannerBottom,
-                        GetFirebase.adIdLanguagesActivity_nativeBottom)
 
                     return Intent(context, LanguagesActivity::class.java).putExtra("isSplash", true)
                 }

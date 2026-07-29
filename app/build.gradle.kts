@@ -17,8 +17,8 @@ android {
         applicationId = "com.cw.worldclock.alram.clock.timer.widgets"
         minSdk = 26
         targetSdk = 36
-        versionCode = 10
-        versionName = "1.1.0"
+        versionCode = 11 //real version should be 11
+        versionName = "1.1.1" //real version should be 1.1.1
         setProperty("archivesBaseName", "World_Clock-v$versionCode($versionName)")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
