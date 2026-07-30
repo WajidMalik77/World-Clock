@@ -93,4 +93,11 @@
     <string name="listen_to_calming_sounds_to_quiet_your_mind_and_fall_asleep_fast">Слушайте успокояващи звуци, за да успокоите ума си и да заспите бързо</string>
     <string name="optimize_your_work_day">Оптимизирайте работния си ден</string>
     <string name="set_a_daily_wake_up_time_to_streamline_your_office_routine_and_build_consistent_productivity">Задайте ежедневен час за събуждане, за да рационализирате офис рутината си и да изградите постоянна продуктивност</string>
+    <string name="close">Затвори</string>
+    <string name="subscription_information">✦ Вашият абонамент ще се подновява автоматично на избраната цена и честота. Плащането ще бъде таксувано чрез Google Play в началото на всеки период, докато не го отмените. Абонаментът е необходим за отключване на премиум функциите.\n✦ С абонамента за Software Update всички реклами ще бъдат премахнати.\n✦ След потвърждение на покупката таксата ще бъде начислена чрез Google Play.\n✦ След анулиране абонаментът остава активен до края на текущия период.\n✦ Автоматичното подновяване може да бъде изключено поне 24 часа преди края на периода.\n✦ Управлявайте абонамента си от настройките на Google Play.</string>
+
+    <string name="subscription_details"><u>Подробности за абонамента</u></string>
+    <string name="kindly_review_subscription_terms_provided_below_before_purchase">Моля, прегледайте условията за абонамент преди покупка.</string>
+
+
 </resources>

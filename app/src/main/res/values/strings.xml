@@ -12,8 +12,8 @@
     <string name="get_premium_today">Get Premium Today</string>
     <string name="ad_free_experience">Ad Free Experience</string>
     <string name="daily_content_update">Daily Content Update</string>
-    <string name="yearly">Yearly</string>
-    <string name="cancel_anytime_on_google_play_store">Cancel Anytime On Google Play Store</string>
+    <string name="yearly" translatable="false">1 Year</string>
+    <string name="cancel_anytime_on_google_play_store">Cancel Anytime On Google Play Store Settings</string>
     <string name="terms_of_services"><u>Terms Of Services</u></string>
     <string name="privacy_policy"><u>Privacy Policy</u></string>
     <string name="subscribed_successfully">Subscribed Successfully</string>
@@ -60,8 +60,8 @@
     <string name="get_premium">Get Premium</string>
     <string name="unlock_all_features_and_remove_ads">Unlock all features and remove ads</string>
     <string name="new_alarm">" New Alarm"</string>
-    <string name="weekly">Weekly</string>
-    <string name="monthly">Monthly</string>
+    <string name="weekly"  translatable="false">1 Week</string>
+    <string name="monthly" translatable="false">1 Month</string>
     <string name="when_you_subscribe_to_our_premium_content_your_subscription_will_renew_automatically_and_you_will_be_charged_at_start_of_each_billing_cycle_until_you_cancel_the_subscription">When you subscribe to our premium content, your subscription will renew automatically and you will be charged at start of each billing cycle until you cancel the subscription.</string>
     <string name="access_to_all_premium_features">Access To All Premium Features</string>
     <string name="please_add_timer_to_start">Please Add Timer to Start!</string>
@@ -82,6 +82,10 @@
     <string name="label_pm">PM</string>
     <string name="loading">Loading…</string>
 
+    <string name="close">Close</string>
+
+    <string name="subscription_information">✦ Your subscription will automatically renew at the price and frequency selected above. Your Google Play account will be charged automatically at the start of each billing cycle until you cancel. A subscription is required to unlock premium core features. You can cancel anytime via your Google Play Account Settings.\n✦ With the Software Update app subscription, all ads will be removed.\n✦ Once the purchase is confirmed, the subscription fee will be charged through the Google Play Store.\n✦ After cancellation, the subscription will remain active until the end of the current billing period.\n✦ Subscriptions automatically renew unless auto-renewal is turned off at least 24 hours before the end of the current subscription period.\n✦ You can manage your subscription or disable automatic renewal in your Google Play Store account settings.</string>
+
     <string name="force_update_title">Update Required</string>
     <string name="force_update_message">A new version of the app is available. Please update to continue using all features.</string>
     <string name="force_update_action">Update Now</string>
@@ -95,4 +99,7 @@
     <string name="listen_to_calming_sounds_to_quiet_your_mind_and_fall_asleep_fast">Listen to calming sounds to quiet your mind and fall asleep fast</string>
     <string name="optimize_your_work_day">Optimize Your Workday</string>
     <string name="set_a_daily_wake_up_time_to_streamline_your_office_routine_and_build_consistent_productivity">Set a daily wake-up time to streamline your office routine and build consistent productivity</string>
+    <string name="subscription_details"><u>Subscription Details</u></string>
+    <string name="kindly_review_subscription_terms_provided_below_before_purchase">Kindly Review Subscription Terms Provided Below Before Purchase</string>
+
 </resources>

@@ -93,4 +93,11 @@
     <string name="listen_to_calming_sounds_to_quiet_your_mind_and_fall_asleep_fast">Luister na kalmerende klanke om jou gedagtes stil te maak en vinnig aan die slaap te raak</string>
     <string name="optimize_your_work_day">Optimaliseer jou werksdag</string>
     <string name="set_a_daily_wake_up_time_to_streamline_your_office_routine_and_build_consistent_productivity">Stel \'n daaglikse ontwaaktyd om jou kantoorroetine te stroomlyn en konsekwente produktiwiteit te bou</string>
+    <string name="close">Sluit</string>
+    <string name="subscription_information">✦ Jou intekening sal outomaties hernu word teen die prys en frekwensie wat hierbo gekies is. Jou Google Play-rekening sal outomaties aan die begin van elke faktureringsiklus gehef word totdat jy kanselleer. \'n Intekening is nodig om premium kernfunksies te ontsluit. Jy kan enige tyd kanselleer via jou Google Play-rekeninginstellings.\n✦ Met die Software Update-appintekening sal alle advertensies verwyder word.\n✦ Sodra die aankoop bevestig is, sal die intekeningfooi deur die Google Play Winkel gehef word.\n✦ Ná kansellasie bly die intekening aktief tot die einde van die huidige faktureringsperiode.\n✦ Intekeninge hernu outomaties tensy outomatiese hernuwing minstens 24 uur voor die einde van die huidige intekeningperiode afgeskakel word.\n✦ Jy kan jou intekening bestuur of outomatiese hernuwing in jou Google Play-rekeninginstellings deaktiveer.</string>
+
+    <string name="subscription_details"><u>Intekeningbesonderhede</u></string>
+    <string name="kindly_review_subscription_terms_provided_below_before_purchase">Lees asseblief die intekeningvoorwaardes hieronder voordat jy aankoop.</string>
+
+
 </resources>

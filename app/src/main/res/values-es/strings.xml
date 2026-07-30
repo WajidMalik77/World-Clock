@@ -83,4 +83,6 @@
     <string name="label_pm">PM</string>
     <string name="loading">Cargando…</string>
     <string name="please_select_a_language">Selecciona un idioma</string>
+    <string name="subscription_information">✦ Tu suscripción se renovará automáticamente al precio y la frecuencia seleccionados anteriormente. Tu cuenta de Google Play se cobrará automáticamente al inicio de cada período de facturación hasta que canceles. Se requiere una suscripción para desbloquear las funciones premium.\n✦ Con la suscripción a Software Update se eliminarán todos los anuncios.\n✦ Una vez confirmada la compra, la cuota de suscripción se cobrará a través de Google Play Store.\n✦ Después de cancelar, la suscripción permanecerá activa hasta el final del período de facturación actual.\n✦ Las suscripciones se renuevan automáticamente a menos que la renovación automática se desactive al menos 24 horas antes del final del período de suscripción actual.\n✦ Puedes administrar tu suscripción o desactivar la renovación automática desde la configuración de tu cuenta de Google Play.</string>
+
 </resources>

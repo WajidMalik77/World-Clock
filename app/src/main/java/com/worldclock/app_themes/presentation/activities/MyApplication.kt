@@ -217,7 +217,7 @@ class MyApplication : LocaleAwareApplication(),Application.ActivityLifecycleCall
 
         BillingUtilsIAP(this)
         mContext = this
-        FetchRemoteConfig.loadCachedValues()
+//        FetchRemoteConfig.loadCachedValues()
         registerActivityLifecycleCallbacks(this)
         ProcessLifecycleOwner.get().lifecycle.addObserver(this)
 

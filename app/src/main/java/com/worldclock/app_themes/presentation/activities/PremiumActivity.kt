@@ -1,12 +1,18 @@
 package com.worldclock.app_themes.presentation.activities
 
+import android.app.AlertDialog
+import android.app.Dialog
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
 import android.graphics.Paint
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.os.Handler
 import android.util.Log
 import android.view.View
+import android.view.ViewGroup
+import android.view.Window
 import android.widget.Toast
 import androidx.activity.addCallback
 import com.android.billingclient.api.AcknowledgePurchaseParams
@@ -23,6 +29,7 @@ import com.android.billingclient.api.QueryPurchasesParams
 import com.android.billingclient.api.QueryProductDetailsResult
 import com.worldclock.app_themes.R
 import com.worldclock.app_themes.databinding.ActivityPremiumBinding
+import com.worldclock.app_themes.databinding.DialogSubscriptionInfoBinding
 import com.worldclock.app_themes.core.utils.AdsConstants.LifeTimePref
 import com.worldclock.app_themes.core.utils.AdsConstants.monthly_ad
 import com.worldclock.app_themes.core.utils.AdsConstants.weekly_ad
@@ -92,6 +99,28 @@ class PremiumActivity : BaseActivity(), SubscriptionPurchaseInterface {
         binding.privacy.setOnClickListener {
             openLink("https://pps66.wordpress.com/2022/11/22/privacy-policy/")
         }
+
+
+        binding.subscriptionDetails.setOnClickListener {
+            val binding2 = DialogSubscriptionInfoBinding.inflate(layoutInflater)
+
+            val dialog = AlertDialog.Builder(this)
+                .setView(binding2.root)
+                .create()
+
+            dialog.setCancelable(true)
+            dialog.setCanceledOnTouchOutside(true)
+
+            dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+
+            binding2.ivClose.setOnClickListener {
+                dialog.dismiss()
+            }
+
+            dialog.show()
+
+        }
+
         binding.back.setOnClickListener {
             AppEventLogger.trackButtonClick("PremiumScreen", "back", "navigate_back", "premium_flow")
 
@@ -152,6 +181,8 @@ class PremiumActivity : BaseActivity(), SubscriptionPurchaseInterface {
             performPurchase()
         }
 
+        binding.purchase.text = GetFirebase.purchase_text
+
         binding.yearly.setOnClickListener {
             purchasCount = 1
             AppEventLogger.trackButtonClick("PremiumScreen", "select_monthly", "click", "premium_options")
@@ -196,9 +227,9 @@ class PremiumActivity : BaseActivity(), SubscriptionPurchaseInterface {
         if (!SubscriptionBilling.productsDetailsList.isNullOrEmpty()) {
             SubscriptionBilling.productsDetailsList?.let { list ->
                 val map = list.associateBy { it.productId }
-                map[yearly_ad]?.let { binding.lifetimePrice.text = getPrice(it) }
-                map[monthly_ad]?.let { binding.yearlyPrice.text = getPrice(it) }
-                map[weekly_ad]?.let { binding.sixMonthPrice.text = getPrice(it) }
+                map[yearly_ad]?.let { binding.lifetimePrice.text = getPrice(it) + " / 1 Year"}
+                map[monthly_ad]?.let { binding.yearlyPrice.text = getPrice(it) + " / 1 Month" }
+                map[weekly_ad]?.let { binding.sixMonthPrice.text = getPrice(it) + " / 1 Week" }
             }
         } else {
             Log.e("TAG", "onCreate0: ELSE")
@@ -317,9 +348,9 @@ class PremiumActivity : BaseActivity(), SubscriptionPurchaseInterface {
                 }
                 runOnUiThread {
                     val map = prodDetailsList.associateBy { prod -> prod.productId }
-                    map[yearly_ad]?.let { prod -> binding.lifetimePrice.text = getPrice(prod) }
-                    map[monthly_ad]?.let { prod -> binding.yearlyPrice.text = getPrice(prod) }
-                    map[weekly_ad]?.let { prod -> binding.sixMonthPrice.text = getPrice(prod) }
+                    map[yearly_ad]?.let { binding.lifetimePrice.text = getPrice(it) + " / 1 Year"}
+                    map[monthly_ad]?.let { binding.yearlyPrice.text = getPrice(it) + " / 1 Month" }
+                    map[weekly_ad]?.let { binding.sixMonthPrice.text = getPrice(it) + " / 1 Week" }
                 }
             } else {
                 Toast.makeText(

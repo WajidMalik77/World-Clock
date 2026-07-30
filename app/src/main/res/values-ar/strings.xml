@@ -93,4 +93,11 @@
     <string name="listen_to_calming_sounds_to_quiet_your_mind_and_fall_asleep_fast">استمع إلى أصوات مهدئة لتهدئة عقلك والنوم بسرعة</string>
     <string name="optimize_your_work_day">حسّن يوم عملك</string>
     <string name="set_a_daily_wake_up_time_to_streamline_your_office_routine_and_build_consistent_productivity">حدد وقت استيقاظ يومي لتبسيط روتين مكتبك وبناء إنتاجية ثابتة</string>
+    <string name="close">إغلاق</string>
+    <string name="subscription_information">✦ سيتم تجديد اشتراكك تلقائيًا بالسعر والفترة المحددين أعلاه. سيتم خصم الرسوم من حساب Google Play الخاص بك تلقائيًا في بداية كل دورة فوترة حتى تقوم بالإلغاء. يلزم الاشتراك لفتح الميزات الأساسية المميزة. يمكنك الإلغاء في أي وقت من إعدادات حساب Google Play.\n✦ مع اشتراك تطبيق Software Update ستتم إزالة جميع الإعلانات.\n✦ بمجرد تأكيد عملية الشراء، سيتم تحصيل رسوم الاشتراك عبر متجر Google Play.\n✦ بعد الإلغاء، سيستمر الاشتراك حتى نهاية فترة الفوترة الحالية.\n✦ يتم تجديد الاشتراكات تلقائيًا ما لم يتم إيقاف التجديد التلقائي قبل 24 ساعة على الأقل من نهاية فترة الاشتراك الحالية.\n✦ يمكنك إدارة اشتراكك أو إيقاف التجديد التلقائي من إعدادات حساب Google Play.</string>
+
+    <string name="subscription_details"><u>تفاصيل الاشتراك</u></string>
+    <string name="kindly_review_subscription_terms_provided_below_before_purchase">يرجى مراجعة شروط الاشتراك أدناه قبل الشراء.</string>
+
+
 </resources>

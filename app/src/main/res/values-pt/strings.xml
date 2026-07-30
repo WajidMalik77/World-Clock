@@ -84,4 +84,5 @@
     <string name="label_pm">PM</string>
     <string name="loading">Carregando…</string>
     <string name="please_select_a_language">Selecione um idioma</string>
+    <string name="subscription_information">✦ A sua assinatura será renovada automaticamente pelo preço e frequência selecionados acima. A sua conta Google Play será cobrada automaticamente no início de cada período de faturação até que cancele. É necessária uma assinatura para desbloquear os recursos premium.\n✦ Com a assinatura do Software Update, todos os anúncios serão removidos.\n✦ Após a confirmação da compra, a taxa da assinatura será cobrada através da Google Play Store.\n✦ Após o cancelamento, a assinatura permanecerá ativa até ao final do período de faturação atual.\n✦ As assinaturas renovam-se automaticamente, a menos que a renovação automática seja desativada pelo menos 24 horas antes do final do período de assinatura atual.\n✦ Pode gerir a sua assinatura ou desativar a renovação automática nas definições da sua conta Google Play.</string>
 </resources>

@@ -83,4 +83,7 @@
     <string name="label_pm">PM</string>
     <string name="loading">Chargement…</string>
     <string name="please_select_a_language">Veuillez sélectionner une langue</string>
+
+    <string name="subscription_information">✦ Votre abonnement sera renouvelé automatiquement au tarif et à la fréquence sélectionnés ci-dessus. Votre compte Google Play sera débité automatiquement au début de chaque période de facturation jusqu\'à ce que vous annuliez. Un abonnement est nécessaire pour débloquer les fonctionnalités premium.\n✦ Avec l\'abonnement Software Update, toutes les publicités seront supprimées.\n✦ Une fois l\'achat confirmé, les frais d\'abonnement seront facturés via Google Play Store.\n✦ Après l\'annulation, l\'abonnement restera actif jusqu\'à la fin de la période de facturation en cours.\n✦ Les abonnements sont renouvelés automatiquement sauf si le renouvellement automatique est désactivé au moins 24 heures avant la fin de la période d\'abonnement en cours.\n✦ Vous pouvez gérer votre abonnement ou désactiver le renouvellement automatique dans les paramètres de votre compte Google Play.</string>
+
 </resources>

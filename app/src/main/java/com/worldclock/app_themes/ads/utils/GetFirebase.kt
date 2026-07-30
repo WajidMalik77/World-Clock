@@ -3,6 +3,7 @@ package com.worldclock.app_themes.ads.utils
 object GetFirebase {
 
 
+    var purchase_text = "Continue"
     var show_full_screen_native = false
     var adIDOnboarding_FullNative = ""
     var enable_banner_native_ads = false

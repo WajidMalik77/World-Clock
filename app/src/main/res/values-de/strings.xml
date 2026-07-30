@@ -84,4 +84,5 @@
     <string name="label_pm">PM</string>
     <string name="loading">Laden…</string>
     <string name="please_select_a_language">Bitte wählen Sie eine Sprache</string>
+    <string name="subscription_information">✦ Ihr Abonnement wird automatisch zum oben ausgewählten Preis und Intervall verlängert. Ihr Google Play-Konto wird zu Beginn jedes Abrechnungszeitraums automatisch belastet, bis Sie kündigen. Ein Abonnement ist erforderlich, um Premium-Funktionen freizuschalten.\n✦ Mit dem Software Update-Abonnement werden alle Anzeigen entfernt.\n✦ Nach Bestätigung des Kaufs wird die Abonnementgebühr über den Google Play Store berechnet.\n✦ Nach der Kündigung bleibt das Abonnement bis zum Ende des aktuellen Abrechnungszeitraums aktiv.\n✦ Abonnements verlängern sich automatisch, sofern die automatische Verlängerung nicht mindestens 24 Stunden vor Ablauf des aktuellen Abonnementzeitraums deaktiviert wird.\n✦ Sie können Ihr Abonnement verwalten oder die automatische Verlängerung in den Einstellungen Ihres Google Play-Kontos deaktivieren.</string>
 </resources>
