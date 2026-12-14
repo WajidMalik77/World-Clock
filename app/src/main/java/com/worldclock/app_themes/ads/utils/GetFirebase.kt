@@ -7,6 +7,7 @@ object GetFirebase {
     var show_full_screen_native = false
     var adIDOnboarding_FullNative = ""
     var enable_banner_native_ads = false
+    var enable_high_ecpm_ads = false
 
     var time_delay_for_ondemand_appopen = 5000
     var isAppOpenOnDemand = false
@@ -271,6 +272,8 @@ object GetFirebase {
     var adIdLanguagesActivity_bannerBottom = "ca-app-pub-3940256099942544/6300978111"
     var adIdLanguagesActivity_nativeTop = "ca-app-pub-3940256099942544/2247696110"
     var adIdLanguagesActivity_nativeBottom = "ca-app-pub-3940256099942544/2247696110"
+    var adIdLanguagesActivity_highBanner = ""
+    var adIdLanguagesActivity_highNative = ""
     var adIdLanguagesActivity_bannerTop_home = "ca-app-pub-3940256099942544/6300978111"
     var adIdLanguagesActivity_bannerBottom_home = "ca-app-pub-3940256099942544/6300978111"
     var adIdLanguagesActivity_nativeTop_home = "ca-app-pub-3940256099942544/2247696110"
@@ -283,6 +286,8 @@ object GetFirebase {
     var adIdMainActivity_bannerBottom = "ca-app-pub-3940256099942544/6300978111"
     var adIdMainActivity_nativeTop = "ca-app-pub-3940256099942544/2247696110"
     var adIdMainActivity_nativeBottom = "ca-app-pub-3940256099942544/2247696110"
+    var adIdMainActivity_highBanner = ""
+    var adIdMainActivity_highNative = ""
 
     var adIdMenu_bannerTop = "ca-app-pub-3940256099942544/6300978111"
     var adIdMenu_bannerBottom = "ca-app-pub-3940256099942544/6300978111"
@@ -293,6 +298,8 @@ object GetFirebase {
     var adIdOnboarding_bannerBottom = "ca-app-pub-3940256099942544/6300978111"
     var adIdOnboarding_nativeTop = "ca-app-pub-3940256099942544/2247696110"
     var adIdOnboarding_nativeBottom = "ca-app-pub-3940256099942544/2247696110"
+    var adIdOnboarding_highBanner = ""
+    var adIdOnboarding_highNative = ""
 
     var adIdPlaySound_bannerTop = "ca-app-pub-3940256099942544/6300978111"
     var adIdPlaySound_bannerBottom = "ca-app-pub-3940256099942544/6300978111"

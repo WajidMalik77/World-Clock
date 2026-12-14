@@ -69,10 +69,10 @@ class SleepSoundActivity : BaseActivity() {
         binding.toolbar.back.setOnClickListener {
 
             PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_top,"top",this@SleepSoundActivity,
-                GetFirebase.adIdMainActivity_bannerTop, GetFirebase.adIdMainActivity_nativeTop)
+                GetFirebase.adIdMainActivity_bannerTop, GetFirebase.adIdMainActivity_nativeTop, PreloadController.HighEcpmDestination.HOME)
 
             PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_bottom,"bottom",this@SleepSoundActivity,
-                GetFirebase.adIdMainActivity_bannerBottom, GetFirebase.adIdMainActivity_nativeBottom)
+                GetFirebase.adIdMainActivity_bannerBottom, GetFirebase.adIdMainActivity_nativeBottom, PreloadController.HighEcpmDestination.HOME)
 
 
 
@@ -101,10 +101,10 @@ class SleepSoundActivity : BaseActivity() {
         onBackPressedDispatcher.addCallback(this@SleepSoundActivity){
 
             PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_top,"top",this@SleepSoundActivity,
-                GetFirebase.adIdMainActivity_bannerTop, GetFirebase.adIdMainActivity_nativeTop)
+                GetFirebase.adIdMainActivity_bannerTop, GetFirebase.adIdMainActivity_nativeTop, PreloadController.HighEcpmDestination.HOME)
 
             PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_bottom,"bottom",this@SleepSoundActivity,
-                GetFirebase.adIdMainActivity_bannerBottom, GetFirebase.adIdMainActivity_nativeBottom)
+                GetFirebase.adIdMainActivity_bannerBottom, GetFirebase.adIdMainActivity_nativeBottom, PreloadController.HighEcpmDestination.HOME)
 
 
             InterstitialAdManager.showIfReady(

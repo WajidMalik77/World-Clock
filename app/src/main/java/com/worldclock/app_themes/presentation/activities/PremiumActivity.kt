@@ -125,10 +125,10 @@ class PremiumActivity : BaseActivity(), SubscriptionPurchaseInterface {
             AppEventLogger.trackButtonClick("PremiumScreen", "back", "navigate_back", "premium_flow")
 
             PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_top,"top",this,
-                GetFirebase.adIdMainActivity_bannerTop, GetFirebase.adIdMainActivity_nativeTop)
+                GetFirebase.adIdMainActivity_bannerTop, GetFirebase.adIdMainActivity_nativeTop, PreloadController.HighEcpmDestination.HOME)
 
             PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_bottom,"bottom",this,
-                GetFirebase.adIdMainActivity_bannerBottom, GetFirebase.adIdMainActivity_nativeBottom)
+                GetFirebase.adIdMainActivity_bannerBottom, GetFirebase.adIdMainActivity_nativeBottom, PreloadController.HighEcpmDestination.HOME)
 
 
 
@@ -153,10 +153,10 @@ class PremiumActivity : BaseActivity(), SubscriptionPurchaseInterface {
 
 
             PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_top,"top",this@PremiumActivity,
-                GetFirebase.adIdMainActivity_bannerTop, GetFirebase.adIdMainActivity_nativeTop)
+                GetFirebase.adIdMainActivity_bannerTop, GetFirebase.adIdMainActivity_nativeTop, PreloadController.HighEcpmDestination.HOME)
 
             PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_bottom,"bottom",this@PremiumActivity,
-                GetFirebase.adIdMainActivity_bannerBottom, GetFirebase.adIdMainActivity_nativeBottom)
+                GetFirebase.adIdMainActivity_bannerBottom, GetFirebase.adIdMainActivity_nativeBottom, PreloadController.HighEcpmDestination.HOME)
 
 
 

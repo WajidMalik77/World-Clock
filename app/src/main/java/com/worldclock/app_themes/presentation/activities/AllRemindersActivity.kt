@@ -69,10 +69,10 @@ class AllRemindersActivity : BaseActivity() {
         binding.toolbar.back.setOnClickListener {
             AppEventLogger.trackButtonClick("AllRemindersScreen", "back", "navigate_back", "reminders_flow")
             PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_top,"top",this@AllRemindersActivity,
-                GetFirebase.adIdMainActivity_bannerTop, GetFirebase.adIdMainActivity_nativeTop)
+                GetFirebase.adIdMainActivity_bannerTop, GetFirebase.adIdMainActivity_nativeTop, PreloadController.HighEcpmDestination.HOME)
 
             PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_bottom,"bottom",this@AllRemindersActivity,
-                GetFirebase.adIdMainActivity_bannerBottom, GetFirebase.adIdMainActivity_nativeBottom)
+                GetFirebase.adIdMainActivity_bannerBottom, GetFirebase.adIdMainActivity_nativeBottom, PreloadController.HighEcpmDestination.HOME)
 
 
             InterstitialAdManager.showIfReady(
@@ -147,10 +147,10 @@ class AllRemindersActivity : BaseActivity() {
         onBackPressedDispatcher.addCallback(this@AllRemindersActivity){
 
             PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_top,"top",this@AllRemindersActivity,
-                GetFirebase.adIdMainActivity_bannerTop, GetFirebase.adIdMainActivity_nativeTop)
+                GetFirebase.adIdMainActivity_bannerTop, GetFirebase.adIdMainActivity_nativeTop, PreloadController.HighEcpmDestination.HOME)
 
             PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_bottom,"bottom",this@AllRemindersActivity,
-                GetFirebase.adIdMainActivity_bannerBottom, GetFirebase.adIdMainActivity_nativeBottom)
+                GetFirebase.adIdMainActivity_bannerBottom, GetFirebase.adIdMainActivity_nativeBottom, PreloadController.HighEcpmDestination.HOME)
 
 
 

@@ -13,6 +13,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatButton
 import androidx.core.content.ContextCompat
+import androidx.core.view.doOnLayout
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
 import com.google.android.gms.ads.AdListener
@@ -71,134 +72,81 @@ object NativePreload {
     var adNativeNormalLiveData: MutableLiveData<Boolean> = MutableLiveData(false)
 
 
-    fun loadTopNative(context: Context, adID: String) {
-        if (!GetFirebase.enable_banner_native_ads){
-            return
-        }
-        nativeAdTop = null
+    private var nativeTopUnitId: String? = null
+    private var nativeBottomUnitId: String? = null
 
-        val builder = AdLoader.Builder(context, adID)
+    internal fun loadInlineNative(
+        context: Context,
+        isTop: Boolean,
+        standardId: String,
+        highId: String,
+        isCurrent: () -> Boolean,
+        trace: ((String) -> Unit)? = null
+    ) {
+        val candidates = preloadAdCandidates(highId, standardId)
+        if (candidates.isEmpty()) trace?.invoke("skipped: no native unit ID configured")
+        val ready = if (isTop) adNativeTopLiveData else adNativeBottomLiveData
+        val adOptions = NativeAdOptions.Builder()
+            .setVideoOptions(VideoOptions.Builder().build())
+            .build()
 
-        val videoOptions =
-            VideoOptions.Builder().build()
+        fun load(index: Int) {
+            val id = candidates.getOrNull(index) ?: return
+            if (!isCurrent() || Utils.isPremium || !GetFirebase.enable_banner_native_ads) {
+                trace?.invoke("native attempt skipped current=${isCurrent()} premium=${Utils.isPremium} " +
+                    "bannerNativeEnabled=${GetFirebase.enable_banner_native_ads}")
+                return
+            }
+            val unit = id.substringAfterLast('/')
+            val tier = if (id == highId.trim()) "high" else "standard"
+            trace?.invoke("native load tier=$tier unit=$unit")
 
-        val adOptions = NativeAdOptions.Builder().setVideoOptions(videoOptions).build()
-
-        builder.withNativeAdOptions(adOptions)
-
-        builder.forNativeAd { nativeAdNew ->
-            nativeAdTop = nativeAdNew
-
-        }
-
-        val adLoader =
-            builder
-                .withAdListener(
-                    object : AdListener() {
-                        override fun onAdFailedToLoad(loadAdError: LoadAdError) {
-
-
-                            if (GetFirebase.toastForAds)
-                                Utils.showMessage(
-                                    context,
-                                    "Failed to load native AdMob with error"
-                                )
-
+            var pending = true
+            AdLoader.Builder(context, id)
+                .withNativeAdOptions(adOptions)
+                .forNativeAd { ad ->
+                    if (!pending || !isCurrent()) {
+                        trace?.invoke("discarded native tier=$tier unit=$unit current=${isCurrent()}")
+                        ad.destroy()
+                    } else {
+                        pending = false
+                        trace?.invoke("native loaded tier=$tier unit=$unit")
+                        if (isTop) {
+                            nativeAdTop = ad
+                            nativeTopUnitId = id
+                        } else {
+                            nativeAdBottom = ad
+                            nativeBottomUnitId = id
                         }
-
-                        override fun onAdLoaded() {
-                            super.onAdLoaded()
-
-                            adNativeTopLiveData.value = true
-                            if ((context as AppCompatActivity) is Splash){
-                                splashAdLoaded.value = true
-                            }
-                            if (GetFirebase.toastForAds) {
-                                Utils.showMessage(context, "native ad loaded")
-                            }
-
-                        }
-
-                        override fun onAdClicked() {
-                            super.onAdClicked()
-
-
-                        }
-
-
+                        ready.value = true
+                        if (GetFirebase.toastForAds) Utils.showMessage(context, "native ad loaded")
+                        if (context is Splash) splashAdLoaded.value = true
                     }
-                )
-                .build()
+                }
+                .withAdListener(object : AdListener() {
+                    override fun onAdFailedToLoad(error: LoadAdError) {
+                        if (!pending) return
+                        pending = false
+                        trace?.invoke("native failed tier=$tier unit=$unit code=${error.code} domain=${error.domain} " +
+                            "current=${isCurrent()} message=${error.message}")
+                        if (!isCurrent()) return
 
-        adLoader.loadAd(AdRequest.Builder().build())
-
-    }
-
-    fun loadBottomNative(context: Context, adID: String) {
-        if (!GetFirebase.enable_banner_native_ads){
-            return
-        }
-        nativeAdBottom = null
-
-        val builder = AdLoader.Builder(
-            context,adID
-
-        )
-
-        val videoOptions =
-            VideoOptions.Builder().build()
-
-        val adOptions = NativeAdOptions.Builder().setVideoOptions(videoOptions).build()
-
-        builder.withNativeAdOptions(adOptions)
-
-        builder.forNativeAd { nativeAdNew ->
-            nativeAdBottom = nativeAdNew
-
-        }
-
-        val adLoader =
-            builder
-                .withAdListener(
-                    object : AdListener() {
-                        override fun onAdFailedToLoad(loadAdError: LoadAdError) {
-
-                            if ((context as AppCompatActivity).localClassName.lowercase() == "")
-
-                            if (GetFirebase.toastForAds)
-                                Utils.showMessage(
-                                    context,
-                                    "Failed to load native AdMob with error"
-                                )
-
+                        if (index + 1 < candidates.size) {
+                            load(index + 1)
+                        } else if (GetFirebase.toastForAds) {
+                            Utils.showMessage(context, "Failed to load native AdMob with error")
                         }
-
-                        override fun onAdLoaded() {
-                            super.onAdLoaded()
-
-                            adNativeBottomLiveData.value = true
-
-                            if (GetFirebase.toastForAds) {
-                                Utils.showMessage(context, "native ad loaded")
-                            }
-                            if ((context as AppCompatActivity) is Splash){
-                                splashAdLoaded.value = true
-                            }
-                        }
-
-                        override fun onAdClicked() {
-                            super.onAdClicked()
-
-
-                        }
-
-
                     }
-                )
+
+                    override fun onAdImpression() {
+                        trace?.invoke("native impression tier=$tier unit=$unit")
+                    }
+                })
                 .build()
+                .loadAd(AdRequest.Builder().build())
+        }
 
-        adLoader.loadAd(AdRequest.Builder().build())
-
+        load(0)
     }
 
     fun loadNormalNative(context: Context, adId: String) {
@@ -293,12 +241,17 @@ object NativePreload {
         i: Int,
         ad: NativeAd?,
         textView: TextView,
-        liveDataNative: MutableLiveData<Boolean>, position: String
+        liveDataNative: MutableLiveData<Boolean>, position: String,
+        canRender: () -> Boolean = { true }
     ) {
         val isTop = position.equals("top", ignoreCase = true)
+        val traceHomeBottom = activity is MainActivity && position == "bottom"
         val owner = activity as? LifecycleOwner ?: return
         liveDataNative.observe(owner) {
-            if (it == true) {
+            if (traceHomeBottom) {
+                Log.d(HOME_BOTTOM_AD_TAG, "native ready=$it canRender=${canRender()} layout=$i")
+            }
+            if (it == true && canRender()) {
                 var native_ad: NativeAd? = null
                 if (position == "top") {
                     native_ad = NativePreload.nativeAdTop
@@ -306,12 +259,17 @@ object NativePreload {
                     native_ad = NativePreload.nativeAdBottom
                 }
 
-                native_ad?.setOnPaidEventListener { adValue ->
+                val loadedUnitId = if (isTop) nativeTopUnitId else nativeBottomUnitId
+                if (native_ad == null) {
+                    if (traceHomeBottom) Log.w(HOME_BOTTOM_AD_TAG, "native render skipped: no cached native")
+                    return@observe
+                }
+                native_ad.setOnPaidEventListener { adValue ->
                     // Then pass it
                     AppEventLogger.logCustomImpressions(
                         activity, // 'this' in Activity
                         adValue = adValue,
-                        adUnitId = getNativeAdId(activity,isTop),
+                        adUnitId = loadedUnitId ?: getNativeAdId(activity, isTop),
                         adFormat = "native"
                     )
                 }
@@ -2415,6 +2373,14 @@ object NativePreload {
 
                 }
 
+                if (traceHomeBottom) {
+                    val adView = layoutAdView.getChildAt(0)
+                    adView?.doOnLayout {
+                        Log.d(HOME_BOTTOM_AD_TAG, "native attached unit=${loadedUnitId?.substringAfterLast('/')} " +
+                            "size=${adView.width}x${adView.height} shown=${adView.isShown} " +
+                            "windowVisibility=${adView.windowVisibility}")
+                    }
+                }
             }
         }
 

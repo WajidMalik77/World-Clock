@@ -99,10 +99,10 @@ class CompassActivity : BaseActivity(), SensorEventListener {
         binding.toolbar.back.setOnClickListener {
 
             PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_top,"top",this@CompassActivity,
-                GetFirebase.adIdMainActivity_bannerTop, GetFirebase.adIdMainActivity_nativeTop)
+                GetFirebase.adIdMainActivity_bannerTop, GetFirebase.adIdMainActivity_nativeTop, PreloadController.HighEcpmDestination.HOME)
 
             PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_bottom,"bottom",this@CompassActivity,
-                GetFirebase.adIdMainActivity_bannerBottom, GetFirebase.adIdMainActivity_nativeBottom)
+                GetFirebase.adIdMainActivity_bannerBottom, GetFirebase.adIdMainActivity_nativeBottom, PreloadController.HighEcpmDestination.HOME)
 
 
             InterstitialAdManager.showIfReady(
@@ -129,10 +129,10 @@ class CompassActivity : BaseActivity(), SensorEventListener {
         onBackPressedDispatcher.addCallback(this@CompassActivity){
 
             PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_top,"top",this@CompassActivity,
-                GetFirebase.adIdMainActivity_bannerTop, GetFirebase.adIdMainActivity_nativeTop)
+                GetFirebase.adIdMainActivity_bannerTop, GetFirebase.adIdMainActivity_nativeTop, PreloadController.HighEcpmDestination.HOME)
 
             PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_bottom,"bottom",this@CompassActivity,
-                GetFirebase.adIdMainActivity_bannerBottom, GetFirebase.adIdMainActivity_nativeBottom)
+                GetFirebase.adIdMainActivity_bannerBottom, GetFirebase.adIdMainActivity_nativeBottom, PreloadController.HighEcpmDestination.HOME)
 
 
 

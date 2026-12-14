@@ -45,6 +45,9 @@ import com.worldclock.app_themes.presentation.activities.StopWatchActivity
 import com.worldclock.app_themes.presentation.activities.TimerActivity
 import com.worldclock.app_themes.presentation.activities.WidgetActivity
 
+internal const val LANGUAGE_TOP_BANNER_TAG = "LanguageTopBanner"
+internal const val HOME_BOTTOM_AD_TAG = "HomeBottomAd"
+
 object PreloadController {
 
 
@@ -65,128 +68,78 @@ object PreloadController {
         }
     }
 
-    fun loadAdInBannerPosition(
-        flag: Int, position: String,
-        context: Context, adIDBanner: String, adIDNative: String
+    enum class HighEcpmDestination(
+        val activityClass: Class<out AppCompatActivity>,
+        val bannerId: () -> String,
+        val nativeId: () -> String
     ) {
+        LANGUAGE(LanguagesActivity::class.java, { GetFirebase.adIdLanguagesActivity_highBanner },
+            { GetFirebase.adIdLanguagesActivity_highNative }),
+        ONBOARDING(OnBoardingActivity::class.java, { GetFirebase.adIdOnboarding_highBanner },
+            { GetFirebase.adIdOnboarding_highNative }),
+        HOME(MainActivity::class.java, { GetFirebase.adIdMainActivity_highBanner },
+            { GetFirebase.adIdMainActivity_highNative })
+    }
 
+    private class Slot {
+        var requestId = 0L
+        var destination: HighEcpmDestination? = null
+    }
 
+    private val topSlot = Slot()
+    private val bottomSlot = Slot()
 
-        BannerPreload.adBannerBottomLiveData.value = false
-        BannerPreload.adBannerTopLiveData.value = false
+    private fun slotFor(position: String) = if (position == "top") topSlot else bottomSlot
 
-        NativePreload.adNativeBottomLiveData.value = false
-        NativePreload.adNativeTopLiveData.value = false
-        NativePreload.adNativeNormalLiveData.value = false
+    private fun canRender(context: Context, position: String): Boolean =
+        slotFor(position).destination?.activityClass?.isInstance(context) ?: true
 
-        if (Utils.isPremium){
-            return
+    fun loadAdInBannerPosition(
+        flag: Int,
+        position: String,
+        context: Context,
+        adIDBanner: String,
+        adIDNative: String,
+        highEcpmDestination: HighEcpmDestination? = null
+    ) {
+        if (position != "top" && position != "bottom") return
+
+        val isTop = position == "top"
+        val slot = slotFor(position)
+        val requestId = ++slot.requestId
+        slot.destination = highEcpmDestination
+        val isCurrent = { slot.requestId == requestId }
+        val traceTag = when {
+            isTop && highEcpmDestination == HighEcpmDestination.LANGUAGE -> LANGUAGE_TOP_BANNER_TAG
+            !isTop && highEcpmDestination == HighEcpmDestination.HOME -> HOME_BOTTOM_AD_TAG
+            else -> null
+        }
+        val trace: ((String) -> Unit)? = traceTag?.let { tag ->
+            { message -> Log.d(tag, "request=$requestId $message") }
+        }
+        trace?.invoke("preload from=${context.javaClass.simpleName} " +
+                "flag=$flag bannerNativeEnabled=${GetFirebase.enable_banner_native_ads} " +
+                "premium=${Utils.isPremium} highEnabled=${GetFirebase.enable_high_ecpm_ads}")
+
+        if (isTop) {
+            BannerPreload.adBannerTopLiveData.value = false
+            NativePreload.adNativeTopLiveData.value = false
+        } else {
+            BannerPreload.adBannerBottomLiveData.value = false
+            NativePreload.adNativeBottomLiveData.value = false
         }
 
+        if (Utils.isPremium || !GetFirebase.enable_banner_native_ads) return
 
-        if (position == "top") {
-            when (flag) {
-                1 -> {
-
-                    Log.d("PRLO","load called")
-
-                    //banner
-                    BannerPreload.preLoadBannerAdTop(context, adIDBanner)
-                }
-
-                2 -> {
-                    //collapsible top
-
-                }
-
-                3 -> {
-                    //collapsible bottom
-
-                }
-
-                4 -> {
-                    NativePreload.loadTopNative(context,adIDNative)
-                }
-
-                5 -> {
-                    NativePreload.loadTopNative(context,adIDNative)
-                }
-
-                6 -> {
-                    NativePreload.loadTopNative(context,adIDNative)
-                }
-
-                7 -> {
-                    NativePreload.loadTopNative(context,adIDNative)
-                }
-
-                8 -> {
-                    NativePreload.loadTopNative(context,adIDNative)
-                }
-
-                9 -> {
-                    NativePreload.loadTopNative(context,adIDNative)
-                }
-                10 -> {
-                    NativePreload.loadTopNative(context,adIDNative)
-                }
-                11 -> {
-                    NativePreload.loadTopNative(context,adIDNative)
-                }
-
-                else -> {
-
-
-                }
-            }
-        }
-        else if (position == "bottom") {
-            when (flag) {
-                1 -> {
-                    //banner
-                    Log.d("BANNER_CALLED","called")
-                    BannerPreload.preLoadBannerAdBottom(context, adIDBanner)
-                }
-
-                2 -> {
-                    //collapsible top
-
-                }
-
-                3 -> {
-                    //collapsible bottom
-
-                }
-
-                4 -> {
-                    NativePreload.loadBottomNative(context, adIDNative)
-                }
-
-                5 -> {
-                    NativePreload.loadBottomNative(context, adIDNative)
-                }
-
-                6 -> {
-                    NativePreload.loadBottomNative(context, adIDNative)
-                }
-
-                7 -> {
-                    NativePreload.loadBottomNative(context, adIDNative)
-                }
-
-                8 -> {
-                    NativePreload.loadBottomNative(context, adIDNative)
-                }
-
-                9 -> {
-                    NativePreload.loadBottomNative(context, adIDNative)
-                }
-
-                else -> {
-
-
-                }
-            }
+        val highEcpm = highEcpmDestination.takeIf { GetFirebase.enable_high_ecpm_ads }
+        when (flag) {
+            1 -> BannerPreload.preloadBanner(
+                context, isTop, adIDBanner, highEcpm?.bannerId?.invoke().orEmpty(), isCurrent,
+                trace = trace
+            )
+            in 4..11 -> NativePreload.loadInlineNative(
+                context, isTop, adIDNative, highEcpm?.nativeId?.invoke().orEmpty(), isCurrent, trace
+            )
         }
     }
 
@@ -255,7 +208,20 @@ object PreloadController {
         callback: () -> Unit
     )
     {
+        val traceLanguageTop = context is LanguagesActivity && adPosition == "top"
+        val traceHomeBottom = context is MainActivity && adPosition == "bottom"
+        if (traceLanguageTop) {
+            Log.d(LANGUAGE_TOP_BANNER_TAG, "observe flag=$flag bannerNativeEnabled=${GetFirebase.enable_banner_native_ads} " +
+                "premium=${Utils.isPremium} request=${topSlot.requestId} destination=${topSlot.destination} " +
+                "ready=${liveData.value} collapsibleIdConfigured=${adIDCollapsible.isNotBlank()}")
+        }
 
+
+        if (traceHomeBottom) {
+            Log.d(HOME_BOTTOM_AD_TAG, "observe flag=$flag bannerNativeEnabled=${GetFirebase.enable_banner_native_ads} " +
+                "premium=${Utils.isPremium} request=${bottomSlot.requestId} destination=${bottomSlot.destination} " +
+                "bannerReady=${liveData.value} nativeReady=${liveDataNative.value}")
+        }
 
         if (Utils.isPremium){
             adParent.visibility = View.GONE
@@ -273,14 +239,18 @@ object PreloadController {
                     //banner
                     val owner = context as? LifecycleOwner ?: return
                     liveData.observe(owner) {
-                        if (it == true) {
+                        if (traceLanguageTop) {
+                            Log.d(LANGUAGE_TOP_BANNER_TAG, "ready=$it request=${topSlot.requestId} " +
+                                "destination=${topSlot.destination} canRender=${canRender(context, adPosition)}")
+                        }
+                        if (it == true && canRender(context, adPosition)) {
                             textView.visibility = View.GONE
                             BannerPreload.showPreloadedBannerTop(
                                 adLayout,
                                 adParent,
                                 textView,
                                 context
-                            )
+                            ) { canRender(context, adPosition) }
                         }
                     }
                 }
@@ -308,7 +278,7 @@ object PreloadController {
                     NativePreload.showNativeAdForPreload(
                         adParent, adLayout, context as AppCompatActivity, window,1,
                         NativePreload.nativeAdTop,textView, liveDataNative, adPosition
-                    )
+                    ) { canRender(context, adPosition) }
 
                 }
 
@@ -324,7 +294,7 @@ object PreloadController {
                     NativePreload.showNativeAdForPreload(
                         adParent, adLayout, context as AppCompatActivity, window,2,
                         NativePreload.nativeAdTop,textView, liveDataNative, adPosition
-                    )
+                    ) { canRender(context, adPosition) }
                 }
 
                 6 -> {
@@ -339,7 +309,7 @@ object PreloadController {
                     NativePreload.showNativeAdForPreload(
                         adParent, adLayout, context as AppCompatActivity, window,3,
                         NativePreload.nativeAdTop,textView, liveDataNative, adPosition
-                    )
+                    ) { canRender(context, adPosition) }
                 }
 
                 7 -> {
@@ -354,7 +324,7 @@ object PreloadController {
                     NativePreload.showNativeAdForPreload(
                         adParent, adLayout, context as AppCompatActivity, window,4,
                         NativePreload.nativeAdTop,textView, liveDataNative, adPosition
-                    )
+                    ) { canRender(context, adPosition) }
                 }
 
                 8 -> {
@@ -369,7 +339,7 @@ object PreloadController {
                     NativePreload.showNativeAdForPreload(
                         adParent, adLayout, context as AppCompatActivity, window,5,
                         NativePreload.nativeAdTop,textView, liveDataNative, adPosition
-                    )
+                    ) { canRender(context, adPosition) }
                 }
 
                 9 -> {
@@ -384,7 +354,7 @@ object PreloadController {
                     NativePreload.showNativeAdForPreload(
                         adParent, adLayout, context as AppCompatActivity, window,6,
                         NativePreload.nativeAdTop,textView, liveDataNative, adPosition
-                    )
+                    ) { canRender(context, adPosition) }
                 }
 
                 10 -> {
@@ -399,7 +369,7 @@ object PreloadController {
                     NativePreload.showNativeAdForPreload(
                         adParent, adLayout, context as AppCompatActivity, window,7,
                         NativePreload.nativeAdTop,textView, liveDataNative, adPosition
-                    )
+                    ) { canRender(context, adPosition) }
                 }
 
                 11 -> {
@@ -414,7 +384,7 @@ object PreloadController {
                     NativePreload.showNativeAdForPreload(
                         adParent, adLayout, context as AppCompatActivity, window,6,
                         NativePreload.nativeAdTop,textView, liveDataNative, adPosition
-                    )
+                    ) { canRender(context, adPosition) }
                 }
 
                 else -> {
@@ -428,14 +398,18 @@ object PreloadController {
                     //banner
                     val owner = context as? LifecycleOwner ?: return
                     liveData.observe(owner) {
-                        if (it == true) {
+                        if (traceHomeBottom) {
+                            Log.d(HOME_BOTTOM_AD_TAG, "banner ready=$it request=${bottomSlot.requestId} " +
+                                "destination=${bottomSlot.destination} canRender=${canRender(context, adPosition)}")
+                        }
+                        if (it == true && canRender(context, adPosition)) {
                             textView.visibility = View.GONE
                             BannerPreload.showPreloadedBannerBottom(
                                 adLayout,
                                 adParent,
                                 textView,
                                 context
-                            )
+                            ) { canRender(context, adPosition) }
                         }
                     }
                 }
@@ -463,7 +437,7 @@ object PreloadController {
                     NativePreload.showNativeAdForPreload(
                         adParent, adLayout, context as AppCompatActivity, window,1,
                         NativePreload.nativeAdBottom,textView, liveDataNative,adPosition
-                    )
+                    ) { canRender(context, adPosition) }
 
                 }
 
@@ -479,7 +453,7 @@ object PreloadController {
                     NativePreload.showNativeAdForPreload(
                         adParent, adLayout, context as AppCompatActivity, window,2,
                         NativePreload.nativeAdBottom,textView, liveDataNative,adPosition
-                    )
+                    ) { canRender(context, adPosition) }
                 }
 
                 6 -> {
@@ -494,7 +468,7 @@ object PreloadController {
                     NativePreload.showNativeAdForPreload(
                         adParent, adLayout, context as AppCompatActivity, window,3,
                         NativePreload.nativeAdBottom,textView, liveDataNative,adPosition
-                    )
+                    ) { canRender(context, adPosition) }
                 }
 
                 7 -> {
@@ -509,7 +483,7 @@ object PreloadController {
                     NativePreload.showNativeAdForPreload(
                         adParent, adLayout, context as AppCompatActivity, window,4,
                         NativePreload.nativeAdBottom,textView, liveDataNative,adPosition
-                    )
+                    ) { canRender(context, adPosition) }
                 }
 
                 8 -> {
@@ -524,7 +498,7 @@ object PreloadController {
                     NativePreload.showNativeAdForPreload(
                         adParent, adLayout, context as AppCompatActivity, window,5,
                         NativePreload.nativeAdBottom,textView, liveDataNative,adPosition
-                    )
+                    ) { canRender(context, adPosition) }
                 }
 
                 9 -> {
@@ -539,7 +513,7 @@ object PreloadController {
                     NativePreload.showNativeAdForPreload(
                         adParent, adLayout, context as AppCompatActivity, window,6,
                         NativePreload.nativeAdBottom,textView, liveDataNative,adPosition
-                    )
+                    ) { canRender(context, adPosition) }
                 }
 
                 10 -> {
@@ -554,7 +528,7 @@ object PreloadController {
                     NativePreload.showNativeAdForPreload(
                         adParent, adLayout, context as AppCompatActivity, window,6,
                         NativePreload.nativeAdBottom,textView, liveDataNative,adPosition
-                    )
+                    ) { canRender(context, adPosition) }
                 }
 
                 11 -> {
@@ -569,7 +543,7 @@ object PreloadController {
                     NativePreload.showNativeAdForPreload(
                         adParent, adLayout, context as AppCompatActivity, window,6,
                         NativePreload.nativeAdBottom,textView, liveDataNative,adPosition
-                    )
+                    ) { canRender(context, adPosition) }
                 }
 
                 else -> {

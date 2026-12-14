@@ -194,24 +194,26 @@ class LanguagesActivity : BaseActivity() {
 //                )
 
 
-                val intent = getNextScreenIntent(this, "languages")
+                val destination = if (isSplash) {
+                    getNextScreenIntent(this, "languages").component?.className
+                } else {
+                    MainActivity::class.java.name
+                }
 
-                val fullClassName = intent.component?.className.toString()
-
-                if (fullClassName.lowercase().contains("onboardingactivity")){
+                if (destination == OnBoardingActivity::class.java.name) {
                     PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_onboardingactivity_top,"top",this@LanguagesActivity,
-                        GetFirebase.adIdOnboarding_bannerTop, GetFirebase.adIdOnboarding_nativeTop)
+                        GetFirebase.adIdOnboarding_bannerTop, GetFirebase.adIdOnboarding_nativeTop, PreloadController.HighEcpmDestination.ONBOARDING)
 
                     PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_onboardingactivity_bottom,"bottom",this@LanguagesActivity,
-                        GetFirebase.adIdOnboarding_bannerBottom, GetFirebase.adIdOnboarding_nativeBottom)
+                        GetFirebase.adIdOnboarding_bannerBottom, GetFirebase.adIdOnboarding_nativeBottom, PreloadController.HighEcpmDestination.ONBOARDING)
 
                 }
-                else if (fullClassName.lowercase().contains("mainactivity")){
+                else if (destination == MainActivity::class.java.name) {
                     PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_top,"top",this@LanguagesActivity,
-                        GetFirebase.adIdMainActivity_bannerTop, GetFirebase.adIdMainActivity_nativeTop)
+                        GetFirebase.adIdMainActivity_bannerTop, GetFirebase.adIdMainActivity_nativeTop, PreloadController.HighEcpmDestination.HOME)
 
                     PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_bottom,"bottom",this@LanguagesActivity,
-                        GetFirebase.adIdMainActivity_bannerBottom, GetFirebase.adIdMainActivity_nativeBottom)
+                        GetFirebase.adIdMainActivity_bannerBottom, GetFirebase.adIdMainActivity_nativeBottom, PreloadController.HighEcpmDestination.HOME)
 
                 }
 

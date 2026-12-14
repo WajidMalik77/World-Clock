@@ -80,12 +80,12 @@ class MenuActivity : BaseActivity() {
 
             PreloadController.loadAdInBannerPosition(
                 GetFirebase.banner_ad_mainactivity_top, "top", this@MenuActivity,
-                GetFirebase.adIdMainActivity_bannerTop, GetFirebase.adIdMainActivity_nativeTop
+                GetFirebase.adIdMainActivity_bannerTop, GetFirebase.adIdMainActivity_nativeTop, PreloadController.HighEcpmDestination.HOME
             )
 
             PreloadController.loadAdInBannerPosition(
                 GetFirebase.banner_ad_mainactivity_bottom, "bottom", this@MenuActivity,
-                GetFirebase.adIdMainActivity_bannerBottom, GetFirebase.adIdMainActivity_nativeBottom
+                GetFirebase.adIdMainActivity_bannerBottom, GetFirebase.adIdMainActivity_nativeBottom, PreloadController.HighEcpmDestination.HOME
             )
 
 
@@ -142,12 +142,12 @@ class MenuActivity : BaseActivity() {
 
                     PreloadController.loadAdInBannerPosition(
                         GetFirebase.banner_ad_languagesactivity_top, "top", this@MenuActivity,
-                        GetFirebase.adIdLanguagesActivity_bannerTop_home, GetFirebase.adIdLanguagesActivity_nativeTop_home
+                        GetFirebase.adIdLanguagesActivity_bannerTop_home, GetFirebase.adIdLanguagesActivity_nativeTop_home, PreloadController.HighEcpmDestination.LANGUAGE
                     )
 
                     PreloadController.loadAdInBannerPosition(
                         GetFirebase.banner_ad_languagesactivity_bottom, "bottom", this@MenuActivity,
-                        GetFirebase.adIdLanguagesActivity_bannerBottom_home, GetFirebase.adIdLanguagesActivity_nativeBottom_home
+                        GetFirebase.adIdLanguagesActivity_bannerBottom_home, GetFirebase.adIdLanguagesActivity_nativeBottom_home, PreloadController.HighEcpmDestination.LANGUAGE
                     )
 
                     InterstitialAdManager.showIfReady(
@@ -195,12 +195,12 @@ class MenuActivity : BaseActivity() {
         onBackPressedDispatcher.addCallback(this@MenuActivity){
             PreloadController.loadAdInBannerPosition(
                 GetFirebase.banner_ad_mainactivity_top, "top", this@MenuActivity,
-                GetFirebase.adIdMainActivity_bannerTop, GetFirebase.adIdMainActivity_nativeTop
+                GetFirebase.adIdMainActivity_bannerTop, GetFirebase.adIdMainActivity_nativeTop, PreloadController.HighEcpmDestination.HOME
             )
 
             PreloadController.loadAdInBannerPosition(
                 GetFirebase.banner_ad_mainactivity_bottom, "bottom", this@MenuActivity,
-                GetFirebase.adIdMainActivity_bannerBottom, GetFirebase.adIdMainActivity_nativeBottom
+                GetFirebase.adIdMainActivity_bannerBottom, GetFirebase.adIdMainActivity_nativeBottom, PreloadController.HighEcpmDestination.HOME
             )
 
 

@@ -521,222 +521,45 @@ class Splash : BaseActivity() {
         val isFirstLaunch = !context.getSharedPreferences(AdsConstants.PrefsName, Context.MODE_PRIVATE)
             .getBoolean(AdsConstants.isFirstTime, false)
 
+        if (isFirstLaunch){
+            PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_languagesactivity_top,"top",this@Splash,
+                GetFirebase.adIdLanguagesActivity_bannerTop,
+                GetFirebase.adIdLanguagesActivity_nativeTop, PreloadController.HighEcpmDestination.LANGUAGE)
 
-        when (currentScreen) {
-            "splash" -> {
-                if (isFirstLaunch){
-                    PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_languagesactivity_top,"top",this@Splash,
-                        GetFirebase.adIdLanguagesActivity_bannerTop,
-                        GetFirebase.adIdLanguagesActivity_nativeTop)
+            PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_languagesactivity_bottom,"bottom",this@Splash,
+                GetFirebase.adIdLanguagesActivity_bannerBottom,
+                GetFirebase.adIdLanguagesActivity_nativeBottom, PreloadController.HighEcpmDestination.LANGUAGE)
 
-                    PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_languagesactivity_bottom,"bottom",this@Splash,
-                        GetFirebase.adIdLanguagesActivity_bannerBottom,
-                        GetFirebase.adIdLanguagesActivity_nativeBottom)
+        }
+        else{
+            if (GetFirebase.show_language_for_retained_user){
+                PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_languagesactivity_top,"top",this@Splash,
+                    GetFirebase.adIdLanguagesActivity_bannerTop,
+                    GetFirebase.adIdLanguagesActivity_nativeTop, PreloadController.HighEcpmDestination.LANGUAGE)
 
-                }
-                else{
-                    if (GetFirebase.show_language_for_retained_user){
-                        PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_languagesactivity_top,"top",this@Splash,
-                            GetFirebase.adIdLanguagesActivity_bannerTop,
-                            GetFirebase.adIdLanguagesActivity_nativeTop)
+                PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_languagesactivity_bottom,"bottom",this@Splash,
+                    GetFirebase.adIdLanguagesActivity_bannerBottom,
+                    GetFirebase.adIdLanguagesActivity_nativeBottom, PreloadController.HighEcpmDestination.LANGUAGE)
 
-                        PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_languagesactivity_bottom,"bottom",this@Splash,
-                            GetFirebase.adIdLanguagesActivity_bannerBottom,
-                            GetFirebase.adIdLanguagesActivity_nativeBottom)
-
-                    }
-                    else{
-                        if (Utils.isPremium){
-                        }
-                        else{
-                            if (GetFirebase.show_premium_for_retained_user){
-                            }
-                            else{
-                                PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_top,"top",this@Splash,
-                                    GetFirebase.adIdMainActivity_bannerTop,
-                                    GetFirebase.adIdMainActivity_nativeTop)
-
-                                PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_bottom,"bottom",this@Splash,
-                                    GetFirebase.adIdMainActivity_bannerBottom,
-                                    GetFirebase.adIdMainActivity_nativeBottom)
-
-                            }
-                        }
-
-                    }
-                }
             }
-            "languages" -> {
-                if (isFirstLaunch){
-                    PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_languagesactivity_top,"top",this@Splash,
-                        GetFirebase.adIdLanguagesActivity_bannerTop,
-                        GetFirebase.adIdLanguagesActivity_nativeTop)
-
-                    PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_languagesactivity_bottom,"bottom",this@Splash,
-                        GetFirebase.adIdLanguagesActivity_bannerBottom,
-                        GetFirebase.adIdLanguagesActivity_nativeBottom)
-
+            else{
+                if (Utils.isPremium){
                 }
                 else{
-                    if (GetFirebase.show_language_for_retained_user){
-                        PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_languagesactivity_top,"top",this@Splash,
-                            GetFirebase.adIdLanguagesActivity_bannerTop,
-                            GetFirebase.adIdLanguagesActivity_nativeTop)
-
-                        PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_languagesactivity_bottom,"bottom",this@Splash,
-                            GetFirebase.adIdLanguagesActivity_bannerBottom,
-                            GetFirebase.adIdLanguagesActivity_nativeBottom)
-
+                    if (GetFirebase.show_premium_for_retained_user){
                     }
                     else{
-                        if (Utils.isPremium){
-                        }
-                        else{
-                            if (GetFirebase.show_premium_for_retained_user){
-                            }
-                            else{
-                                PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_top,"top",this@Splash,
-                                    GetFirebase.adIdMainActivity_bannerTop,
-                                    GetFirebase.adIdMainActivity_nativeTop)
+                        PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_top,"top",this@Splash,
+                            GetFirebase.adIdMainActivity_bannerTop,
+                            GetFirebase.adIdMainActivity_nativeTop, PreloadController.HighEcpmDestination.HOME)
 
-                                PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_bottom,"bottom",this@Splash,
-                                    GetFirebase.adIdMainActivity_bannerBottom,
-                                    GetFirebase.adIdMainActivity_nativeBottom)
-
-                            }
-                        }
+                        PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_bottom,"bottom",this@Splash,
+                            GetFirebase.adIdMainActivity_bannerBottom,
+                            GetFirebase.adIdMainActivity_nativeBottom, PreloadController.HighEcpmDestination.HOME)
 
                     }
                 }
-            }
-            "intro" -> {
-                if (isFirstLaunch){
-                    PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_languagesactivity_top,"top",this@Splash,
-                        GetFirebase.adIdLanguagesActivity_bannerTop,
-                        GetFirebase.adIdLanguagesActivity_nativeTop)
 
-                    PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_languagesactivity_bottom,"bottom",this@Splash,
-                        GetFirebase.adIdLanguagesActivity_bannerBottom,
-                        GetFirebase.adIdLanguagesActivity_nativeBottom)
-
-                }
-                else{
-                    if (GetFirebase.show_language_for_retained_user){
-                        PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_languagesactivity_top,"top",this@Splash,
-                            GetFirebase.adIdLanguagesActivity_bannerTop,
-                            GetFirebase.adIdLanguagesActivity_nativeTop)
-
-                        PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_languagesactivity_bottom,"bottom",this@Splash,
-                            GetFirebase.adIdLanguagesActivity_bannerBottom,
-                            GetFirebase.adIdLanguagesActivity_nativeBottom)
-
-                    }
-                    else{
-                        if (Utils.isPremium){
-                        }
-                        else{
-                            if (GetFirebase.show_premium_for_retained_user){
-                            }
-                            else{
-                                PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_top,"top",this@Splash,
-                                    GetFirebase.adIdMainActivity_bannerTop,
-                                    GetFirebase.adIdMainActivity_nativeTop)
-
-                                PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_bottom,"bottom",this@Splash,
-                                    GetFirebase.adIdMainActivity_bannerBottom,
-                                    GetFirebase.adIdMainActivity_nativeBottom)
-
-                            }
-                        }
-
-                    }
-                }
-            }
-            "premium" -> {
-                if (isFirstLaunch){
-                    PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_languagesactivity_top,"top",this@Splash,
-                        GetFirebase.adIdLanguagesActivity_bannerTop,
-                        GetFirebase.adIdLanguagesActivity_nativeTop)
-
-                    PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_languagesactivity_bottom,"bottom",this@Splash,
-                        GetFirebase.adIdLanguagesActivity_bannerBottom,
-                        GetFirebase.adIdLanguagesActivity_nativeBottom)
-
-                }
-                else{
-                    if (GetFirebase.show_language_for_retained_user){
-                        PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_languagesactivity_top,"top",this@Splash,
-                            GetFirebase.adIdLanguagesActivity_bannerTop,
-                            GetFirebase.adIdLanguagesActivity_nativeTop)
-
-                        PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_languagesactivity_bottom,"bottom",this@Splash,
-                            GetFirebase.adIdLanguagesActivity_bannerBottom,
-                            GetFirebase.adIdLanguagesActivity_nativeBottom)
-
-                    }
-                    else{
-                        if (Utils.isPremium){
-                        }
-                        else{
-                            if (GetFirebase.show_premium_for_retained_user){
-                            }
-                            else{
-                                PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_top,"top",this@Splash,
-                                    GetFirebase.adIdMainActivity_bannerTop,
-                                    GetFirebase.adIdMainActivity_nativeTop)
-
-                                PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_bottom,"bottom",this@Splash,
-                                    GetFirebase.adIdMainActivity_bannerBottom,
-                                    GetFirebase.adIdMainActivity_nativeBottom)
-
-                            }
-                        }
-
-                    }
-                }
-            }
-            else -> {
-                if (isFirstLaunch){
-                    PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_languagesactivity_top,"top",this@Splash,
-                        GetFirebase.adIdLanguagesActivity_bannerTop,
-                        GetFirebase.adIdLanguagesActivity_nativeTop)
-
-                    PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_languagesactivity_bottom,"bottom",this@Splash,
-                        GetFirebase.adIdLanguagesActivity_bannerBottom,
-                        GetFirebase.adIdLanguagesActivity_nativeBottom)
-
-                }
-                else{
-                    if (GetFirebase.show_language_for_retained_user){
-                        PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_languagesactivity_top,"top",this@Splash,
-                            GetFirebase.adIdLanguagesActivity_bannerTop,
-                            GetFirebase.adIdLanguagesActivity_nativeTop)
-
-                        PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_languagesactivity_bottom,"bottom",this@Splash,
-                            GetFirebase.adIdLanguagesActivity_bannerBottom,
-                            GetFirebase.adIdLanguagesActivity_nativeBottom)
-
-                    }
-                    else{
-                        if (Utils.isPremium){
-                        }
-                        else{
-                            if (GetFirebase.show_premium_for_retained_user){
-                            }
-                            else{
-                                PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_top,"top",this@Splash,
-                                    GetFirebase.adIdMainActivity_bannerTop,
-                                    GetFirebase.adIdMainActivity_nativeTop)
-
-                                PreloadController.loadAdInBannerPosition(GetFirebase.banner_ad_mainactivity_bottom,"bottom",this@Splash,
-                                    GetFirebase.adIdMainActivity_bannerBottom,
-                                    GetFirebase.adIdMainActivity_nativeBottom)
-
-                            }
-                        }
-
-                    }
-                }
             }
         }
 

@@ -68,6 +68,7 @@ class OnBoardingActivity : BaseActivity() {
 
     private lateinit var adapter: OnboardingAdapter
     private var introFullscreenNativeLoaded = false
+    private var introFullscreenTimeout: Runnable? = null
     private var bottomNativeAvailable = false
 
     @Inject
@@ -93,6 +94,9 @@ class OnBoardingActivity : BaseActivity() {
         }
 
         if (GetFirebase.show_full_screen_native && !isPremium()){
+            // Do not let a value retained from a previous OnBoardingActivity instance
+            // attempt to render before this request has returned.
+            NativePreload.adNativeNormalLiveData.value = false
             NativePreload.loadNormalNative(this,
                 GetFirebase.adIDOnboarding_FullNative)
         }
@@ -102,6 +106,14 @@ class OnBoardingActivity : BaseActivity() {
 //        updateOnboardingChromeForPage(binding.viewPager.currentItem)
 
         setViewPager()
+
+        if (GetFirebase.show_full_screen_native && !isPremium()) {
+            NativePreload.adNativeNormalLiveData.observe(this) { isReady ->
+                if (isReady == true) {
+                    showIntroFullScreenNativeIfReady()
+                }
+            }
+        }
 
 
         PreloadController.observeBanner(this,
@@ -164,6 +176,9 @@ class OnBoardingActivity : BaseActivity() {
 
                 val isAdPage = pages.getOrNull(position)?.type == TYPE_AD
                 if (isAdPage && !adTimerShown) {
+                    // Prevent the user from swiping past a matched ad before its view is
+                    // registered. The countdown starts only after setNativeAd succeeds.
+                    binding.viewPager.swipeEnabled = false
                     if (GetFirebase.banner_ad_onboardingactivity_bottom > 0){
                         binding.adsContainer.bannerBottomContainer.visibility = View.GONE
                     }
@@ -173,7 +188,8 @@ class OnBoardingActivity : BaseActivity() {
 
                     }
 
-                    adBinding?.let { loadIntroFullScreenNative(it) }
+                    showIntroFullScreenNativeIfReady()
+                    scheduleIntroFullScreenTimeout()
                 }
 
                 if (!isAdPage){
@@ -255,15 +271,17 @@ class OnBoardingActivity : BaseActivity() {
     }
 
     private fun loadIntroFullScreenNative(adBinding: LayoutFullscreenAdIntroBinding) {
+        if (introFullscreenNativeLoaded) return
+        if (pages.getOrNull(binding.viewPager.currentItem)?.type != TYPE_AD) return
 
-        startCloseAdTimer()
+        val ad = NativePreload.nativeAdNormal ?: return
+        introFullscreenNativeLoaded = true
+        introFullscreenTimeout?.let(binding.root::removeCallbacks)
+        introFullscreenTimeout = null
 
-        NativePreload.adNativeNormalLiveData.observe(this){
-            if (it){
                 adBinding.shimmerContainer.visibility = View.GONE
                 adBinding.admobNativeFullScreenIntroShimmer.visibility = View.GONE
                 adBinding.admobNativeFullScreenIntro.visibility = View.VISIBLE
-                var ad = NativePreload.nativeAdNormal
 
                 val inflater = LayoutInflater.from(this)
                 val container = adBinding.admobNativeFullScreenIntro
@@ -279,16 +297,16 @@ class OnBoardingActivity : BaseActivity() {
 
                 // Headline
                 nativeAdView.headlineView = binding.adHeadline
-                binding.adHeadline.text = ad?.headline
+                binding.adHeadline.text = ad.headline
 
                 // Body
                 nativeAdView.bodyView = binding.adBody
-                binding.adBody.text = ad?.body ?: ""
+                binding.adBody.text = ad.body ?: ""
 
                 // Store
                 nativeAdView.storeView = binding.adStore
-                if (ad?.store != null) {
-                    binding.adStore.text = ad?.store
+                if (ad.store != null) {
+                    binding.adStore.text = ad.store
                     binding.adStore.visibility = View.VISIBLE
                 } else {
                     binding.adStore.visibility = View.GONE
@@ -296,7 +314,7 @@ class OnBoardingActivity : BaseActivity() {
 
                 // Advertiser
                 nativeAdView.advertiserView = binding.adAdvertiser
-                if (ad?.advertiser != null) {
+                if (ad.advertiser != null) {
                     binding.adAdvertiser.text = ad.advertiser
                     binding.adAdvertiser.visibility = View.VISIBLE
                 } else {
@@ -305,8 +323,8 @@ class OnBoardingActivity : BaseActivity() {
 
                 // Price
                 nativeAdView.priceView = binding.adPrice
-                if (ad?.price != null) {
-                    binding.adPrice.text = ad?.price
+                if (ad.price != null) {
+                    binding.adPrice.text = ad.price
                     binding.adPrice.visibility = View.VISIBLE
                 } else {
                     binding.adPrice.visibility = View.GONE
@@ -314,15 +332,15 @@ class OnBoardingActivity : BaseActivity() {
 
                 // Star rating
                 nativeAdView.starRatingView = binding.adStars
-                if (ad?.starRating != null) {
-                    binding.adStars.rating = ad?.starRating!!.toFloat()
+                if (ad.starRating != null) {
+                    binding.adStars.rating = ad.starRating!!.toFloat()
                     binding.adStars.visibility = View.VISIBLE
                 } else {
                     binding.adStars.visibility = View.GONE
                 }
 
                 // Icon
-                if (ad?.icon != null) {
+                if (ad.icon != null) {
                     binding.adAppIcon.setImageDrawable(ad.icon!!.drawable)
                     binding.adAppIcon.visibility = View.VISIBLE
                 } else {
@@ -331,15 +349,47 @@ class OnBoardingActivity : BaseActivity() {
 
                 // Call to action
                 nativeAdView.callToActionView = binding.adCallToAction
-                binding.adCallToAction.text = ad?.callToAction ?: "Install"
+                binding.adCallToAction.text = ad.callToAction ?: "Install"
 
 
                 // Register
-                ad?.let {
-                    nativeAdView.setNativeAd(ad)
-                }
+                nativeAdView.setNativeAd(ad)
 
+                container.removeAllViews()
                 container.addView(binding.root)
+                startCloseAdTimer()
+    }
+
+    private fun showIntroFullScreenNativeIfReady() {
+        val currentBinding = adBinding ?: return
+        loadIntroFullScreenNative(currentBinding)
+    }
+
+    private fun scheduleIntroFullScreenTimeout() {
+        if (introFullscreenNativeLoaded || introFullscreenTimeout != null) return
+
+        introFullscreenTimeout = Runnable {
+            introFullscreenTimeout = null
+            if (!introFullscreenNativeLoaded &&
+                pages.getOrNull(binding.viewPager.currentItem)?.type == TYPE_AD
+            ) {
+                adBinding?.shimmerContainer?.visibility = View.GONE
+                showCloseAdControl()
+            }
+        }.also { binding.root.postDelayed(it, 10_000L) }
+    }
+
+    private fun showCloseAdControl() {
+        binding.tvTimer.visibility = View.GONE
+        binding.ivClose.visibility = View.VISIBLE
+        binding.closeAdContainer.visibility = View.VISIBLE
+        binding.viewPager.swipeEnabled = true
+        binding.ivClose.setOnClickListener {
+            val current = binding.viewPager.currentItem
+            if (current < pages.lastIndex) {
+                binding.viewPager.setCurrentItem(current + 1, true)
+            } else {
+                goNext()
             }
         }
     }
@@ -368,18 +418,7 @@ class OnBoardingActivity : BaseActivity() {
                     timeLeft--
                     timerTv.postDelayed(this, 1000)
                 } else {
-                    timerTv.visibility = View.GONE
-                    closeIv.visibility = View.VISIBLE
-                    binding.viewPager.swipeEnabled = true
-                    closeIv.setOnClickListener {
-                        val current = binding.viewPager.currentItem
-                        val total = pages.size ?: 0
-                        if (current < total - 1) {
-                            binding.viewPager.setCurrentItem(current + 1, true)
-                        } else {
-                            goNext()
-                        }
-                    }
+                    showCloseAdControl()
                 }
             }
         }
@@ -515,8 +554,8 @@ class OnBoardingActivity : BaseActivity() {
             )
 
             adapter = OnboardingAdapter(pages) { Binding ->
-//                loadIntroFullScreenNative(adBinding)
                 adBinding = Binding
+                showIntroFullScreenNativeIfReady()
             }
 //            binding.viewPager.orientation = ViewPager2.ORIENTATION_HORIZONTAL
             binding.viewPager.adapter = adapter
@@ -527,6 +566,8 @@ class OnBoardingActivity : BaseActivity() {
     }
 
     override fun onDestroy() {
+        introFullscreenTimeout?.let(binding.root::removeCallbacks)
+        introFullscreenTimeout = null
         AppEventLogger.trackScreenDestroy(this, "IntroScreen")
         super.onDestroy()
     }
